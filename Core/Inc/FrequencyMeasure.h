@@ -1,16 +1,20 @@
+#ifndef FREQUENCY_MEASURE_H
+#define FREQUENCY_MEASURE_H
+
+#include <stdint.h>
+#include "stm32l476xx.h"
+
 /*
- * FrequencyMeasure.h
- *
- *  Created on: Dec 10, 2025
- *      Author: diego
+ * 20 kS/s gives 20 samples/period at the 1 kHz maximum input frequency,
+ * while still being very comfortable for the STM32L476 at 40 MHz.
  */
+#define FREQ_SAMPLE_RATE_HZ  20000U
 
-#ifndef INC_FREQUENCYMEASURE_H_
-#define INC_FREQUENCYMEASURE_H_
-#define CPU_FREQ 80000000
-#include "main.h"
-#include "stm32l4xx_hal.h"
-void timer_init(uint32_t freq);
+extern volatile uint32_t measured_frequency_hz;
+extern volatile uint8_t  frequency_ready;
 
+void FrequencyMeasure_Init(uint32_t sample_rate_hz);
+void FrequencyMeasure_ProcessSample(uint16_t sample);
+uint32_t FrequencyMeasure_GetSampleRate(void);
 
-#endif /* INC_FREQUENCYMEASURE_H_ */
+#endif

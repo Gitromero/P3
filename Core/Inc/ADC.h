@@ -1,16 +1,17 @@
 #ifndef ADC_H
 #define ADC_H
 
-#include "stm32l4xx.h"
+#include <stdint.h>
+#include "stm32l476xx.h"
 
-#define VREF    3300        // mV
-#define ADC_REF 4095        // 12-bit ADC
+#define VREF_MV       3300U
+#define ADC_MAX_VALUE 4095U
 
 extern volatile uint16_t ADC_value;
-extern volatile int adc_flag;
+extern volatile uint8_t ADC_flag;
 
-void ADC1_2_IRQHandler(void);
 void ADC_Init(void);
-uint16_t ADC_to_mv(uint16_t val);
+void ADC_Start(void);
+uint16_t ADC_to_mv(uint16_t raw);
 
 #endif
